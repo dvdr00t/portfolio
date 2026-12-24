@@ -8,7 +8,6 @@ import Link from 'next/link';
 
 export default function Badges() {
     const { content } = useLanguage();
-    // Assuming 'badges' section exists in the content
     const badgesContent = content.badges;
 
     if (!badgesContent) return null;
@@ -31,9 +30,9 @@ export default function Badges() {
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {badgesContent.items.map((badge: any, index: number) => (
+                    {badgesContent.items.map((badge, index) => (
                         <motion.div
-                            key={index}
+                            key={badge.linkUrl || badge.name}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -43,7 +42,8 @@ export default function Badges() {
                                 <Link
                                     href={badge.linkUrl}
                                     target="_blank"
-                                    className="group block h-full bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-blue-500/50 p-6 rounded-2xl transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-1"
+                                    rel="noopener noreferrer"
+                                    className="group block h-full bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-blue-500/50 p-6 rounded-2xl transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                                 >
                                     <div className="flex flex-col h-full items-center text-center">
                                         <div className="relative w-32 h-32 mb-6 bg-white rounded-xl p-2 overflow-hidden shadow-inner">
@@ -51,6 +51,7 @@ export default function Badges() {
                                                 src={badge.imageUrl}
                                                 alt={badge.name}
                                                 fill
+                                                sizes="128px"
                                                 className="object-contain p-2 group-hover:scale-110 transition-transform duration-500"
                                             />
                                         </div>
@@ -59,14 +60,18 @@ export default function Badges() {
                                             {badge.name}
                                         </h3>
 
+                                        {'issuer' in badge && (
+                                            <p className="text-sm font-medium text-blue-400 certification-accent mb-3">{badge.issuer}</p>
+                                        )}
+
                                         {badge.description && (
-                                            <p className="text-slate-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                                            <p className="text-slate-400 text-sm mb-4 leading-relaxed">
                                                 {badge.description}
                                             </p>
                                         )}
 
-                                        <div className="mt-auto flex items-center gap-2 text-sm text-blue-500 font-medium opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0">
-                                            View Badge <ExternalLink className="w-3 h-3" />
+                                        <div className="mt-auto flex items-center gap-2 text-sm text-blue-400 certification-accent font-medium group-hover:underline">
+                                            {badgesContent.viewBadge} <ExternalLink className="w-3 h-3" aria-hidden="true" />
                                         </div>
                                     </div>
                                 </Link>
@@ -78,6 +83,7 @@ export default function Badges() {
                                                 src={badge.imageUrl}
                                                 alt={badge.name}
                                                 fill
+                                                sizes="128px"
                                                 className="object-contain p-2 group-hover:scale-110 transition-transform duration-500"
                                             />
                                         </div>

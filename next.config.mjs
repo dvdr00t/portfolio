@@ -4,6 +4,12 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
+                hostname: 'images.credly.com',
+                port: '',
+                pathname: '/images/f2040db3-3904-4240-8966-e87b1510bea0/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'bestr.it',
                 port: '',
                 pathname: '/**',

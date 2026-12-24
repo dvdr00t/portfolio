@@ -23,7 +23,9 @@
             "Prompt injection detected. Deploying countermeasures..."
         ],
         "cta": "Learn more about me",
-        "ctaContact": "Contact me"
+        "ctaContact": "Contact me",
+        "featuredCertification": "Featured certification",
+        "verifyCertification": "Verify on Credly"
     },
     "about": {
         "title": "About Me",
@@ -388,7 +390,16 @@
     },
     "badges": {
         "title": "Certifications & Awards",
+        "viewBadge": "View badge",
         "items": [
+            {
+                "id": "claude-certified-architect",
+                "name": "Claude Certified Architect - Foundations",
+                "issuer": "Anthropic",
+                "imageUrl": "https://images.credly.com/images/f2040db3-3904-4240-8966-e87b1510bea0/linkedin_thumb_blob",
+                "linkUrl": "https://www.credly.com/badges/d7c759c5-5ee6-4143-8997-d5c11affb7d4",
+                "description": "Designing and building production-grade applications with Claude Code, the Claude Agent SDK, the Claude API and MCP."
+            },
             {
                 "name": "CyberChallenge.IT",
                 "imageUrl": "/cybersecnatlab_logo.jpg",

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import TypewriterEffect from './TypewriterEffect';
@@ -10,9 +10,12 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function Hero() {
     const { content } = useLanguage();
     const { hero } = content;
+    const featuredBadge = content.badges.items.find(
+        (badge) => 'id' in badge && badge.id === 'claude-certified-architect'
+    );
 
     return (
-        <section className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <section className="min-h-screen flex items-center justify-center pt-24 pb-12 md:pt-28 relative overflow-hidden">
             {/* Background Gradient Blob */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[100px] -z-10" />
 
@@ -70,6 +73,46 @@ export default function Hero() {
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform text-slate-400 group-hover:text-white" />
                         </Link>
                     </motion.div>
+
+                    {featuredBadge && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.5 }}
+                            className="mt-8 max-w-xl mx-auto md:mx-0"
+                        >
+                            <Link
+                                href={featuredBadge.linkUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex items-center gap-4 rounded-2xl border border-blue-500/40 bg-slate-900/60 p-4 text-left shadow-lg shadow-blue-500/10 transition-colors hover:border-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950"
+                            >
+                                <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl bg-white">
+                                    <Image
+                                        src={featuredBadge.imageUrl}
+                                        alt={featuredBadge.name}
+                                        fill
+                                        sizes="(min-width: 640px) 96px, 80px"
+                                        className="object-contain p-1"
+                                        priority
+                                    />
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-400 certification-accent mb-1">
+                                        {hero.featuredCertification}
+                                    </p>
+                                    <h2 className="text-base sm:text-lg font-semibold leading-snug text-slate-100">
+                                        {featuredBadge.name}
+                                    </h2>
+                                    <p className="mt-1 text-sm text-slate-400">Anthropic</p>
+                                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-blue-400 certification-accent group-hover:underline">
+                                        {hero.verifyCertification}
+                                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    </span>
+                                </div>
+                            </Link>
+                        </motion.div>
+                    )}
                 </div>
 
                 {/* Profile Picture */}

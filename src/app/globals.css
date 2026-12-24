@@ -45,6 +45,8 @@ html.light .border-slate-700\/40,
 html.light .border-slate-700\/50,
 html.light .border-slate-700\/60 { border-color: rgb(203 213 225); }
 
+html.light .certification-accent { color: rgb(29 78 216); }
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400;
